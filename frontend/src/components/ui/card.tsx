@@ -1,6 +1,7 @@
-import { cn } from "../../lib/utils";
 import * as React from "react";
+import { cn } from "../../lib/utils";
 
+/* ======================= CARD ======================= */
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -8,14 +9,19 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-xl border bg-card text-card-foreground shadow",
-      className,
+      `
+      rounded-xl border shadow
+      bg-card
+      text-inherit
+      `,
+      className
     )}
     {...props}
   />
 ));
 Card.displayName = "Card";
 
+/* =================== CARD HEADER =================== */
 const CardHeader = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -28,30 +34,39 @@ const CardHeader = React.forwardRef<
 ));
 CardHeader.displayName = "CardHeader";
 
+/* ==================== CARD TITLE ==================== */
 const CardTitle = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("font-semibold leading-none tracking-tight", className)}
+    className={cn(
+      "font-semibold leading-none tracking-tight text-inherit",
+      className
+    )}
     {...props}
   />
 ));
 CardTitle.displayName = "CardTitle";
 
+/* ================= CARD DESCRIPTION ================= */
 const CardDescription = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-sm text-muted-foreground", className)}
+    className={cn(
+      "text-sm text-gray-600 dark:text-gray-300",
+      className
+    )}
     {...props}
   />
 ));
 CardDescription.displayName = "CardDescription";
 
+/* ================== CARD CONTENT ================== */
 const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -60,6 +75,7 @@ const CardContent = React.forwardRef<
 ));
 CardContent.displayName = "CardContent";
 
+/* =================== CARD FOOTER =================== */
 const CardFooter = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>

@@ -6,11 +6,10 @@ export const DraggableNode = ({ type, label, icon: Icon, className }) => {
     event.stopPropagation();
     event.dataTransfer.setData(
       "application/reactflow",
-      JSON.stringify({ nodeType }),
+      JSON.stringify({ nodeType })
     );
     event.dataTransfer.effectAllowed = "move";
 
-    // Add dragging cursor to body to maintain during drag
     document.body.style.cursor = "grabbing";
   };
 
@@ -28,12 +27,28 @@ export const DraggableNode = ({ type, label, icon: Icon, className }) => {
       <Button
         variant="secondary"
         className={cn(
-          "flex flex-col items-center bg-gray-100 h-16 w-16 justify-center gap-2 aspect-square p-2 border pointer-events-none",
-          className,
+          `
+          flex flex-col items-center justify-center gap-1
+          h-16 w-16 aspect-square p-2
+          
+          bg-gray-100 text-gray-800
+          dark:bg-neutral-800 dark:text-gray-100
+
+          border border-gray-300 dark:border-neutral-700
+          rounded-lg
+
+          hover:bg-gray-200 dark:hover:bg-neutral-700
+          transition-colors
+          
+          pointer-events-none
+          `,
+          className
         )}
       >
         <Icon className="h-6 w-6" />
-        <span className="text-xs">{label}</span>
+        <span className="text-xs font-medium text-center leading-tight">
+          {label}
+        </span>
       </Button>
     </div>
   );
